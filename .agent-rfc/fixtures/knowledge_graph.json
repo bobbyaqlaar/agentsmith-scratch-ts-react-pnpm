@@ -1,0 +1,193 @@
+{
+  "directed": true,
+  "edges": [
+    {
+      "edge_type": "IMPORTS",
+      "source": "src/lib/sum.test.ts",
+      "target": "src/lib/sum.ts"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "src/main.tsx",
+      "target": "src/App.tsx"
+    }
+  ],
+  "graph": {
+    "parser_version": 3
+  },
+  "multigraph": false,
+  "nodes": [
+    {
+      "id": "cursorrules:pillar:1",
+      "node_type": "Guardrail",
+      "pillar": 1,
+      "source_file": ".cursorrules",
+      "title": "REQUIREMENTS & DESIGN"
+    },
+    {
+      "id": "cursorrules:pillar:10",
+      "node_type": "Guardrail",
+      "pillar": 10,
+      "source_file": ".cursorrules",
+      "title": "COST-OPTIMISATION ROUTING"
+    },
+    {
+      "id": "cursorrules:pillar:11",
+      "node_type": "Guardrail",
+      "pillar": 11,
+      "source_file": ".cursorrules",
+      "title": "UNTRUSTED CONTENT"
+    },
+    {
+      "id": "cursorrules:pillar:12",
+      "node_type": "Guardrail",
+      "pillar": 12,
+      "source_file": ".cursorrules",
+      "title": "SECRETS AND CREDENTIALS"
+    },
+    {
+      "id": "cursorrules:pillar:13",
+      "node_type": "Guardrail",
+      "pillar": 13,
+      "source_file": ".cursorrules",
+      "title": "GATE INTEGRITY"
+    },
+    {
+      "id": "cursorrules:pillar:14",
+      "node_type": "Guardrail",
+      "pillar": 14,
+      "source_file": ".cursorrules",
+      "title": "FIXTURE AND BASELINE DRIFT"
+    },
+    {
+      "id": "cursorrules:pillar:15",
+      "node_type": "Guardrail",
+      "pillar": 15,
+      "source_file": ".cursorrules",
+      "title": "AMBIGUOUS SIGNALS"
+    },
+    {
+      "id": "cursorrules:pillar:16",
+      "node_type": "Guardrail",
+      "pillar": 16,
+      "source_file": ".cursorrules",
+      "title": "RECOVERY PATHS"
+    },
+    {
+      "id": "cursorrules:pillar:17",
+      "node_type": "Guardrail",
+      "pillar": 17,
+      "source_file": ".cursorrules",
+      "title": "TS-REACT ADDENDUM"
+    },
+    {
+      "id": "cursorrules:pillar:18",
+      "node_type": "Guardrail",
+      "pillar": 18,
+      "source_file": ".cursorrules",
+      "title": "DESIGN & VALIDATION PLAYBOOKS"
+    },
+    {
+      "id": "cursorrules:pillar:2",
+      "node_type": "Guardrail",
+      "pillar": 2,
+      "source_file": ".cursorrules",
+      "title": "BUILD ARCHITECTURE (Ponytail Rules)"
+    },
+    {
+      "id": "cursorrules:pillar:3",
+      "node_type": "Guardrail",
+      "pillar": 3,
+      "source_file": ".cursorrules",
+      "title": "TRACING & EVALUATIONS"
+    },
+    {
+      "id": "cursorrules:pillar:4",
+      "node_type": "Guardrail",
+      "pillar": 4,
+      "source_file": ".cursorrules",
+      "title": "TESTING GUARDRAILS"
+    },
+    {
+      "id": "cursorrules:pillar:5",
+      "node_type": "Guardrail",
+      "pillar": 5,
+      "source_file": ".cursorrules",
+      "title": "OPERATIONS & SELF-IMPROVEMENT"
+    },
+    {
+      "id": "cursorrules:pillar:6",
+      "node_type": "Guardrail",
+      "pillar": 6,
+      "source_file": ".cursorrules",
+      "title": "INTERFACE CONSTRAINTS (Caveman Compression)"
+    },
+    {
+      "id": "cursorrules:pillar:7",
+      "node_type": "Guardrail",
+      "pillar": 7,
+      "source_file": ".cursorrules",
+      "title": "STACK-SPECIFIC RULES"
+    },
+    {
+      "id": "cursorrules:pillar:8",
+      "node_type": "Guardrail",
+      "pillar": 8,
+      "source_file": ".cursorrules",
+      "title": "OBSERVABILITY WIRE"
+    },
+    {
+      "id": "cursorrules:pillar:9",
+      "node_type": "Guardrail",
+      "pillar": 9,
+      "source_file": ".cursorrules",
+      "title": "MULTI-AGENT ORCHESTRATION"
+    },
+    {
+      "id": "rfc:001-scaffold.md",
+      "node_type": "Guardrail",
+      "pillar": null,
+      "source_file": ".agent-rfc/001-scaffold.md",
+      "title": "RFC 001 \u2014 scratch-ts-react-pnpm"
+    },
+    {
+      "id": "rfc:designs/scaffold.md",
+      "node_type": "Guardrail",
+      "pillar": null,
+      "source_file": ".agent-rfc/designs/scaffold.md",
+      "title": "Scaffold scratch-ts-react-pnpm (no structural style yet)"
+    },
+    {
+      "id": "src/App.tsx",
+      "language": "typescript",
+      "node_type": "CodebaseFile",
+      "symbols": []
+    },
+    {
+      "id": "src/lib/sum.test.ts",
+      "language": "typescript",
+      "node_type": "CodebaseFile",
+      "symbols": []
+    },
+    {
+      "id": "src/lib/sum.ts",
+      "language": "typescript",
+      "node_type": "CodebaseFile",
+      "symbols": [
+        "sum"
+      ]
+    },
+    {
+      "id": "src/main.tsx",
+      "language": "typescript",
+      "node_type": "CodebaseFile",
+      "symbols": []
+    },
+    {
+      "id": "vite.config.ts",
+      "language": "typescript",
+      "node_type": "CodebaseFile",
+      "symbols": []
+    }
+  ]
+}

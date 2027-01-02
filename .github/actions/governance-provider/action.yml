@@ -1,0 +1,59 @@
+# The governance provider this repository declares — written by AgentSmith,
+# refreshed by `agentsmith sync`. Edit .agenticframework/providers.json instead.
+#
+# Every workflow that asks the provider runs this step first, after its own
+# checkout, so no workflow names a release (AgentSmith
+# .agent-rfc/designs/tenant-upgrade.md).
+name: "The governance provider this repository declares"
+description: "Installs the provider .agenticframework/providers.json names, at the release it names."
+inputs:
+  token:
+    description: "Reads the provider's repository: the AGENTSMITH_READ_TOKEN secret, or the run's own token."
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: "Which release does this repository declare?"
+      id: declared
+      shell: bash
+      # Read on each run, so moving to another release changes that one line.
+      # Only the release is taken from it: the repository is written below, and
+      # no edit to the declaration can send the token elsewhere.
+      run: |
+        set -euo pipefail
+        export LC_ALL=C
+        file="$GITHUB_WORKSPACE/.agenticframework/providers.json"
+        stop() { echo "::error::.agenticframework/providers.json $1"; exit 1; }
+        [ -f "$file" ] || stop "is not here: check this repository out before this step"
+        setups="$(grep -oE '"setup"[[:space:]]*:[[:space:]]*"[^"]*"' "$file" || true)"
+        ours="$(printf '%s\n' "$setups" | grep -iE '"bobbyaqlaar/AgentSmith(Pvt)?/\.github/actions/setup-agentsmith@[^"]*"$' || true)"
+        if [ -z "$ours" ] && grep -qE '"gate"[[:space:]]*:[[:space:]]*"none"' "$file"; then
+          echo "::notice::this repository declares no gate provider, so none is installed. If a later step runs one of AgentSmith's actions, name its release in providers.json: \"actions\": {\"setup\": \"bobbyaqlaar/AgentSmithPvt/.github/actions/setup-agentsmith@<release>\"}"
+          exit 0
+        fi
+        [ -n "$ours" ] || stop "names no AgentSmith release in its gate's 'setup'. Add it, or run 'agentsmith sync' if another provider governs here"
+        [ "$(printf '%s\n' "$ours" | wc -l)" -eq 1 ] || stop "names AgentSmith's setup step more than once: keep the gate's"
+        ref="${ours#*@}"  # from the first @, so a second one is refused below
+        ref="${ref%\"}"
+        # A tag, a branch or a commit. Nothing git or a shell reads another way.
+        if [[ ! "$ref" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ || "$ref" == *..* ]]; then
+          stop "names a release that is not a tag, branch or commit"
+        fi
+        echo "AgentSmith $ref"
+        echo "ref=$ref" >> "$GITHUB_OUTPUT"
+    - name: "AgentSmith, the provider (needs the AGENTSMITH_READ_TOKEN secret: Contents read on bobbyaqlaar/AgentSmithPvt)"
+      if: steps.declared.outputs.ref != ''
+      uses: actions/checkout@v4
+      with:
+        repository: bobbyaqlaar/AgentSmithPvt
+        ref: ${{ steps.declared.outputs.ref }}
+        token: ${{ inputs.token }}
+        path: .agentsmith-provider
+        persist-credentials: false
+    - name: "Keep the provider out of this repository's tree"
+      if: steps.declared.outputs.ref != ''
+      shell: bash
+      run: if d="$(git rev-parse --git-dir 2>/dev/null)"; then mkdir -p "$d/info" && echo "/.agentsmith-provider/" >> "$d/info/exclude"; fi
+    - name: "Set it up"
+      if: steps.declared.outputs.ref != ''
+      uses: ./.agentsmith-provider/.github/actions/setup-agentsmith
